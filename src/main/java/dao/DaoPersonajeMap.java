@@ -9,29 +9,29 @@ import java.util.Map;
 
 public class DaoPersonajeMap {
 
+    private static int contador = 1;
 
     private Map<Integer, Personaje> mapaperso;
 
     public DaoPersonajeMap() {mapaperso = new HashMap<>();}
 
     //CRUD
-    public boolean insertPersonaje(Personaje personaje) {
-        mapaperso.put(personaje.getCod(), personaje);
+    public int insertPersonaje(Personaje personaje) {
+        mapaperso.put(contador++, personaje);
+        return contador - 1;
+    }
+
+    public boolean updatePersonaje(int numero,Personaje personaje) {
+        mapaperso.put(numero, personaje);
         return true;
     }
 
-    public boolean updatePersonaje(Personaje personaje) {
-        mapaperso.put(personaje.getCod(), personaje);
-        return true;
+    public boolean deletePersonaje(int numero) {
+        return mapaperso.remove(numero) != null;
     }
 
-    public boolean deletePersonaje(int cod) {
-        mapaperso.remove(cod);
-        return true;
-    }
-
-    public Personaje getPersonaje(int cod) {
-        return mapaperso.get(cod);
+    public Personaje getPersonaje(int numero) {
+        return mapaperso.get(numero);
     }
 
     public List<Personaje> getpersonaje() {

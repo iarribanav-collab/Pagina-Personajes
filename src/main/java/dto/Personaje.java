@@ -2,7 +2,6 @@ package dto;
 
 public class Personaje {
 
-    private static int contador = 1;
     private String nombre;
     private String raza;
     private int cod;
@@ -13,11 +12,10 @@ public class Personaje {
         this("SIN_NOMBRE", "SIN_RAZA", 0, "SIN_TITULO", 0.00);
     }
 
-    public Personaje(String nombre, String raza, int contador, String titulo, double altura) {
+    public Personaje(String nombre, String raza, int cod, String titulo, double altura) {
         this.nombre = nombre;
         this.raza = raza;
-        this.cod = contador;
-        contador++;
+        this.cod = cod;
         this.titulo = titulo;
         this.altura = altura;
     }
